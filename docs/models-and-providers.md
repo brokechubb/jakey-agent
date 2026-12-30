@@ -1,6 +1,6 @@
 # Current models and providers
 
-Snapshot: **2026-12-30T02:49Z**. Source: live `JakeySelfBot/.env`, `config.py`, and the active service. No secrets are recorded here.
+Snapshot: **2026-12-30T02:49Z**. Source: live deployment of [brokechubb/Jakey](https://github.com/brokechubb/Jakey), its `config.py`, and the active service. No secrets are recorded here.
 
 These are the settings proven working in production at snapshot time. They are the migration baseline for `jakey-agent`.
 

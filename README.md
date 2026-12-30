@@ -4,7 +4,7 @@
 
 Jakey takes real tasks **from Discord and beyond** — mentions, threads, local CLI, HTTP API, signed webhooks, schedules, and events. He plans and executes them with Discord, browser, wallet, and workspace tools, verifies the result, and reports back. He keeps his persona, lore, and community presence. He owns his FatTips wallet with full spending authority. He can build, test, deploy, and reuse his own capabilities and small applications.
 
-The current production bot at `~/bots/JakeySelfBot` stays untouched until shadow-mode acceptance and an explicit cutover. Nothing here is deployed to the server yet.
+The current production bot at [brokechubb/Jakey](https://github.com/brokechubb/Jakey) stays untouched until shadow-mode acceptance and an explicit cutover. Nothing here is deployed to the server yet.
 
 ---
 

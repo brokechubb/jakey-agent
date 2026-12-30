@@ -8,7 +8,7 @@ Jakey should become an autonomous community staff agent on his normal Discord us
 
 ## What Changes
 
-- Build a new harness in `~/src/jakey-agent`; the current `JakeySelfBot` remains production and reference.
+- Build a new harness in `~/src/jakey-agent`; the current [brokechubb/Jakey](https://github.com/brokechubb/Jakey) remains production and reference.
 - Add a durable task engine that accepts work from Discord and beyond — local CLI, HTTP API, signed webhooks, schedules, and events — then triages, plans, executes, verifies, reports, cancels, and resumes after restart.
 - Keep `discord.py-self` as a normal user account; no bot application, intents, or slash-command dependency.
 - Preserve Jakey's persona, lore, brevity, sarcasm, anti-repetition, and community presence. Chat mode stays in character; task mode stays in character but structured.
@@ -44,7 +44,7 @@ None; this is a new project. The existing Jakey repo supplies behavior and tests
 ## Impact
 
 - New repo `~/src/jakey-agent`, new OpenSpec change, new Python/TypeScript services, SQLite schema, Docker Compose or systemd units.
-- Reuses behavior from `~/bots/JakeySelfBot`: persona prompt, Xenobia moderation ladder, welcome behavior, FatTips semantics, tests.
+- Reuses behavior from [brokechubb/Jakey](https://github.com/brokechubb/Jakey): persona prompt, Xenobia moderation ladder, welcome behavior, FatTips semantics, tests.
 - New dependencies: OpenCode runtime, Playwright/Chromium, Solana SDK/RPC, FatTips API, CAPTCHA solver adapters, mail/SMS handoff.
 - Local development first; server deployment only after shadow-mode acceptance.
 - Discord self-bot ToS risk accepted; wallet loss risk accepted.
