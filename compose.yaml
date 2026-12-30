@@ -6,6 +6,8 @@ x-app: &app
     dockerfile: deploy/docker/Dockerfile
   env_file:
     - .env
+
+x-depends-api: &depends-api
   depends_on:
     api:
       condition: service_healthy
@@ -32,7 +34,7 @@ services:
       retries: 10
 
   worker:
-    <<: *app
+    <<: [*app, *depends-api]
     command: ["python", "-m", "jakey_agent.workers.main"]
     volumes:
       - ./data:/app/data
@@ -40,27 +42,39 @@ services:
       - ./capabilities:/app/capabilities
 
   gateway:
-    <<: *app
+    <<: [*app, *depends-api]
     command: ["python", "-m", "jakey_agent.gateway.main"]
     volumes:
       - ./data:/app/data
       - ./artifacts:/app/artifacts
 
   scheduler:
-    <<: *app
+    <<: [*app, *depends-api]
     command: ["python", "-m", "jakey_agent.scheduler.main"]
     volumes:
       - ./data:/app/data
 
   wallet:
-    <<: *app
+    <<: [*app, *depends-api]
     command: ["python", "-m", "jakey_agent.wallet.main"]
     volumes:
       - ./data:/app/data
 
   mcp:
-    <<: *app
+    <<: [*app, *depends-api]
     command: ["python", "-m", "jakey_agent.mcp.main"]
+
+  database:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./data:/data
+
+  artifacts:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./artifacts:/data
 
   browser:
     image: mcr.microsoft.com/playwright/python:v1.49.0-jammy

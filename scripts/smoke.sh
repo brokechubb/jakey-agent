@@ -17,7 +17,7 @@ uv run uvicorn jakey_agent.api.app:app --host 127.0.0.1 --port "$PORT" >"$LOG" 2
 PID=$!
 
 for _ in $(seq 1 30); do
-  if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null; then
+  if curl -fs "http://127.0.0.1:${PORT}/health" >/dev/null; then
     echo "smoke: ok"
     exit 0
   fi

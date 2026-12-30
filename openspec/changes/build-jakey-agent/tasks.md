@@ -2,11 +2,11 @@
 
 ## 1. Repository and scaffold
 
-- [ ] 1.1 Create `pyproject.toml`, `src/jakey_agent/`, `tests/`, `prompts/`, `capabilities/`, `deploy/` and a README describing the local staging goal; verify `python -m compileall src` passes.
-- [ ] 1.2 Add lint/format/type/test tooling and Makefile targets; verify `make check` runs cleanly on the scaffold.
-- [ ] 1.3 Add `.gitignore`, `.env.example`, `AGENTS.md`, and secret-handling notes; verify no real secret is tracked with `git grep`.
-- [ ] 1.4 Add Docker Compose skeleton for gateway, task API, worker, browser, wallet, MCP, scheduler, database, artifact store; verify `docker compose config` succeeds.
-- [ ] 1.5 Add a local smoke script that starts the stack and checks health endpoints; verify it exits non-zero on an unhealthy service.
+- [x] 1.1 Create `pyproject.toml`, `src/jakey_agent/`, `tests/`, `prompts/`, `capabilities/`, `deploy/` and a README describing the local staging goal; verify `python -m compileall src` passes.
+- [x] 1.2 Add lint/format/type/test tooling and Makefile targets; verify `make check` runs cleanly on the scaffold.
+- [x] 1.3 Add `.gitignore`, `.env.example`, `AGENTS.md`, and secret-handling notes; verify no real secret is tracked with `git grep`.
+- [x] 1.4 Add Docker Compose skeleton for gateway, task API, worker, browser, wallet, MCP, scheduler, database, artifact store; verify `docker compose config` succeeds.
+- [x] 1.5 Add a local smoke script that starts the stack and checks health endpoints; verify it exits non-zero on an unhealthy service.
 
 ## 2. Persona and prompts
 
