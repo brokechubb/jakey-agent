@@ -67,10 +67,10 @@ class Store:
         await self.require_db().execute(
             """
             INSERT INTO tasks (
-                id, message_id, guild_id, channel_id, requester_id, objective,
+                id, message_id, guild_id, channel_id, requester_id, source, objective,
                 status, risk_tolerance, legal_risk, route, idempotency_key,
                 created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, 'received', ?, 'none', 'official', ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'received', ?, 'none', 'official', ?, ?, ?)
             """,
             (
                 task_id,
@@ -78,6 +78,7 @@ class Store:
                 payload.guild_id,
                 payload.channel_id,
                 payload.requester_id,
+                payload.source,
                 payload.objective,
                 payload.risk_tolerance,
                 payload.idempotency_key,

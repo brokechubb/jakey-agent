@@ -17,6 +17,21 @@ The system SHALL create exactly one task for each accepted substantive request, 
 - **WHEN** a request maps to a deterministic command such as status
 - **THEN** the command runs without creating a full task
 
+### Requirement: Task sources
+The system SHALL accept the same task contract from Discord, local CLI, HTTP API, signed webhooks, schedules, and internal events, recording the source on every task.
+
+#### Scenario: CLI intake
+- **WHEN** a developer submits a task from the local CLI
+- **THEN** it is stored with source=cli and follows the same lifecycle
+
+#### Scenario: Replayed webhook
+- **WHEN** a signed webhook is delivered twice with the same delivery id
+- **THEN** exactly one task exists
+
+#### Scenario: Scheduled task
+- **WHEN** a schedule becomes due
+- **THEN** it creates a task with source=schedule and no chat requester
+
 ### Requirement: Task lifecycle
 A task SHALL move through received, triaged, planned, running, waiting_human, verifying, and a terminal done, failed, or cancelled state.
 

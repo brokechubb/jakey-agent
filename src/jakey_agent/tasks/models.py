@@ -34,11 +34,15 @@ def now_iso() -> str:
     return datetime.now(UTC).isoformat()
 
 
+TaskSource = Literal["discord", "cli", "api", "webhook", "schedule", "event"]
+
+
 class TaskCreate(BaseModel):
     message_id: str = Field(min_length=1)
     guild_id: str | None = None
     channel_id: str = Field(min_length=1)
     requester_id: str = Field(min_length=1)
+    source: TaskSource = "api"
     objective: str = Field(min_length=1)
     risk_tolerance: Literal["degen", "cautious"] = "degen"
     idempotency_key: str = Field(min_length=1)
@@ -50,6 +54,7 @@ class Task(BaseModel):
     guild_id: str | None
     channel_id: str
     requester_id: str
+    source: TaskSource
     objective: str
     status: TaskStatus
     risk_tolerance: str

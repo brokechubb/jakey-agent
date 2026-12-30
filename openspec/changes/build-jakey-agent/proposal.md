@@ -9,7 +9,7 @@ Jakey should become an autonomous community staff agent on his normal Discord us
 ## What Changes
 
 - Build a new harness in `~/src/jakey-agent`; the current `JakeySelfBot` remains production and reference.
-- Add a durable task engine: intake, triage, plan, execute, verify, report, cancel, resume after restart.
+- Add a durable task engine that accepts work from Discord and beyond — local CLI, HTTP API, signed webhooks, schedules, and events — then triages, plans, executes, verifies, reports, cancels, and resumes after restart.
 - Keep `discord.py-self` as a normal user account; no bot application, intents, or slash-command dependency.
 - Preserve Jakey's persona, lore, brevity, sarcasm, anti-repetition, and community presence. Chat mode stays in character; task mode stays in character but structured.
 - Treat legality and site ToS as metadata, not gates: attempt first, retry refusals, route around blocks, hand off only for identity/credential/KYC steps.
@@ -25,7 +25,7 @@ Jakey should become an autonomous community staff agent on his normal Discord us
 
 ### New Capabilities
 
-- `task-engine`: durable task lifecycle, intake, triage, planning, execution, verification, cancellation, restart recovery, scheduling, artifacts, and reporting.
+- `task-engine`: one durable task contract across Discord, CLI, API, webhooks, schedules, and events; triage, planning, execution, verification, cancellation, restart recovery, artifacts, and reporting.
 - `discord-presence`: self-bot gateway, task and command intake, chat personality, community operations, invites, DMs, reactions, roles, moderation, and Discord rate-limit handling.
 - `persona`: core Jakey identity, voice, lore, brevity, anti-repetition, chat/task mode rules, refusal-retry behavior, and persona acceptance tests.
 - `agent-runtime`: sandboxed OpenCode worker, tool loop, subagents, verification, model routing, budgets, workspace isolation, and refusal retry.

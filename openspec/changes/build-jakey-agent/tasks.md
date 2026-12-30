@@ -26,6 +26,9 @@
 - [ ] 3.6 Implement durable schedules for at/cron/event/wait; verify a one-minute follow-up fires after a restart.
 - [ ] 3.7 Implement artifact storage, retention, and report attachment; verify an artifact survives a restart and expires on schedule.
 - [ ] 3.8 Add task API endpoints and contract tests; verify OpenAPI schema matches handlers.
+- [ ] 3.9 Add local CLI task intake; verify it creates a task with source=cli.
+- [ ] 3.10 Add signed webhook intake with delivery-id replay protection; verify a duplicate delivery creates one task.
+- [ ] 3.11 Add source-aware reporting and filters; verify scheduled tasks work without a chat requester.
 
 ## 4. Policy and audit
 

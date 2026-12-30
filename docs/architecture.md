@@ -3,11 +3,11 @@
 Source of truth: `openspec/changes/build-jakey-agent/design.md`.
 
 ```text
-Discord user account
-  → gateway
+Discord + CLI + API + webhooks + schedules + events
+  → intake adapters
   → task service (SQLite, policy, audit, scheduler)
   → OpenCode worker (sandbox)
-  → MCP tools (Discord, browser, wallet, memory, workspace, capability)
+  → MCP tools (Discord, browser, wallet, memory, workspace, capability, apps)
   → artifacts / reports
 ```
 

@@ -44,6 +44,9 @@ Use Python for the gateway and domain services for parity with existing librarie
 ### OpenCode as the agent runtime
 Use a sandboxed OpenCode worker inside Docker, one workspace and session per task. OpenCode supplies planning, tool loop, subagents, MCP, and model routing. Alternative: extend Jakey's hand-rolled loop; rejected as reimplementing a harness.
 
+### One task contract, many intake adapters
+Discord, CLI, HTTP API, signed webhooks, schedules, and events all normalize into the same task record with a `source` field. Intake adapters own authentication and replay protection; the task engine owns everything after creation. Alternative: separate task types per source; rejected for divergent behavior.
+
 ### SQLite first
 Use SQLite WAL with migrations for tasks, ledger, memory, audit, and capabilities. Local single-host scale fits; Postgres migration path is designed but not built. Alternative: Postgres immediately; more ops than value at this stage.
 
@@ -76,7 +79,7 @@ Develop and smoke-test on this machine with a test guild/account. Production cut
 
 ## Data Model
 
-Core tables: `tasks`, `task_steps`, `task_events`, `task_artifacts`, `handoffs`, `capabilities`, `capability_versions`, `tool_audit`, `wallets`, `wallet_transactions`, `wallet_airdrops`, `wallet_airdrop_claims`, `memory_entries`, `schedules`, `agent_sessions`, `policy_rules`, `settings`.
+Core tables: `tasks` (including `source`), `task_steps`, `task_events`, `task_artifacts`, `handoffs`, `capabilities`, `capability_versions`, `tool_audit`, `wallets`, `wallet_transactions`, `wallet_airdrops`, `wallet_airdrop_claims`, `memory_entries`, `schedules`, `agent_sessions`, `policy_rules`, `settings`.
 
 Indexes: task status+due, guild+created, wallet task+created, audit task+time, memory namespace+updated. SQLite WAL, nightly backup, retention jobs.
 

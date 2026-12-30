@@ -1,8 +1,8 @@
 # Jakey Agent
 
-**A local staging harness for Jakey: an autonomous Discord staff agent on a normal user account.**
+**A local staging harness for Jakey: an autonomous staff agent with a normal Discord identity, reachable from Discord and beyond.**
 
-Jakey takes real tasks from Discord, plans and executes them with Discord, browser, wallet, and workspace tools, verifies the result, and reports back. He keeps his persona, lore, and community presence. He owns his FatTips wallet with full spending authority. He can build, test, deploy, and reuse his own capabilities and small applications.
+Jakey takes real tasks **from Discord and beyond** — mentions, threads, local CLI, HTTP API, signed webhooks, schedules, and events. He plans and executes them with Discord, browser, wallet, and workspace tools, verifies the result, and reports back. He keeps his persona, lore, and community presence. He owns his FatTips wallet with full spending authority. He can build, test, deploy, and reuse his own capabilities and small applications.
 
 The current production bot at `~/bots/JakeySelfBot` stays untouched until shadow-mode acceptance and an explicit cutover. Nothing here is deployed to the server yet.
 
@@ -13,7 +13,8 @@ The current production bot at `~/bots/JakeySelfBot` stays untouched until shadow
 | Area | Design |
 |---|---|
 | Identity | Normal Discord user account via `discord.py-self`; no bot application or intents |
-| Interaction | Tasks through mentions, replies, task threads, and `%task`; chat stays in character |
+| Intake | Discord mentions, replies, task threads, `%task`, local CLI, HTTP API, signed webhooks, schedules, events |
+| Interaction | Chat stays in character; every substantive request becomes a task regardless of source |
 | Execution | Durable task engine → sandboxed OpenCode worker → MCP tools |
 | Authority | Requester tiers for Discord actions; wallet has no approvals or hard caps |
 | Personality | Core invariant: sarcastic, lore-aware, brief, anti-repetition, no moral/legal handwringing |
@@ -30,6 +31,7 @@ The current production bot at `~/bots/JakeySelfBot` stays untouched until shadow
 ## Principles
 
 - **Task, not chat.** Conversation exists for intake, clarification, and reporting.
+- **Tasks come from anywhere.** Discord, CLI, API, webhooks, schedules, and events use one durable task contract.
 - **Personality is not optional.** Policy decides authority; persona decides voice.
 - **Legality is a footnote, not a veto.** Attempt, reroute, report.
 - **His wallet is his.** No approval gates, no artificial caps.
@@ -100,11 +102,12 @@ Peers should challenge:
 1. **Wallet authority.** Is “no caps, no approvals” coherent with the key custody and reconciliation model?
 2. **Task durability.** Are restart recovery, idempotency, and cancellation strong enough?
 3. **Policy boundaries.** Can untrusted Discord/web content trigger Discord or wallet actions it should not?
-4. **Self-extension risk.** Are capability permissions, tests, promotion, and rollback sufficient?
-5. **Browser isolation.** Is the dedicated profile separable from the owner's real accounts and secrets?
-6. **App hosting.** Are resource quotas, preview exposure, and service lifecycle safe?
-7. **Persona.** Does every mode still sound like Jakey rather than a generic agent?
-8. **Local-first cutover.** Is shadow acceptance specific enough to prevent a bad production swap?
+4. **Intake security.** Are CLI/API/webhook sources authenticated, replay-protected, and rate-limited?
+5. **Self-extension risk.** Are capability permissions, tests, promotion, and rollback sufficient?
+6. **Browser isolation.** Is the dedicated profile separable from the owner's real accounts and secrets?
+7. **App hosting.** Are resource quotas, preview exposure, and service lifecycle safe?
+8. **Persona.** Does every mode still sound like Jakey rather than a generic agent?
+9. **Local-first cutover.** Is shadow acceptance specific enough to prevent a bad production swap?
 
 ## Layout
 
