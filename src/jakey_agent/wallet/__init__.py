@@ -1,0 +1,1 @@
+"""FatTips wallet service."""

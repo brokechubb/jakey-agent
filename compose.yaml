@@ -1,0 +1,71 @@
+name: jakey-agent
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: deploy/docker/Dockerfile
+  env_file:
+    - .env
+  depends_on:
+    api:
+      condition: service_healthy
+
+services:
+  api:
+    <<: *app
+    command: ["uvicorn", "jakey_agent.api.app:app", "--host", "0.0.0.0", "--port", "8787"]
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "jakey_agent.workers.main"]
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./capabilities:/app/capabilities
+
+  gateway:
+    <<: *app
+    command: ["python", "-m", "jakey_agent.gateway.main"]
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+
+  scheduler:
+    <<: *app
+    command: ["python", "-m", "jakey_agent.scheduler.main"]
+    volumes:
+      - ./data:/app/data
+
+  wallet:
+    <<: *app
+    command: ["python", "-m", "jakey_agent.wallet.main"]
+    volumes:
+      - ./data:/app/data
+
+  mcp:
+    <<: *app
+    command: ["python", "-m", "jakey_agent.mcp.main"]
+
+  browser:
+    image: mcr.microsoft.com/playwright/python:v1.49.0-jammy
+    command: ["sleep", "infinity"]
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - ./data/browser:/home/pwuser/profile

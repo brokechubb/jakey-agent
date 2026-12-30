@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-29
+goal: Ship a staged new harness in ~/src/jakey-agent that executes tasks as a
+  normal Discord user, preserves Jakey's persona, owns his FatTips wallet, and
+  acquires capabilities on demand.
