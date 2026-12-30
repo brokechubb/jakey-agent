@@ -142,6 +142,10 @@ openspec view
 
 Copy `.env.example` to `.env` and fill the Discord test token and model settings when gateway work starts. `.env` is ignored.
 
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
 ## Non-goals
 
 - Bot-application account migration
