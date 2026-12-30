@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     port: int = 8787
     env: str = "local"
     log_level: str = "INFO"
+    db_path: str = "data/jakey.db"
 
     primary_model: str = Field(default="", validation_alias="PRIMARY_MODEL")
     fallback_model: str = Field(default="", validation_alias="FALLBACK_MODEL")

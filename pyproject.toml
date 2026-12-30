@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "GPL-3.0-or-later" }
 dependencies = [
+  "aiosqlite>=0.22.1",
   "fastapi>=0.115",
   "pydantic-settings>=2.6",
   "uvicorn[standard]>=0.32",
@@ -29,7 +30,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/jakey_agent"]
-artifacts = ["src/jakey_agent/prompts/data/*.md"]
+artifacts = [
+  "src/jakey_agent/prompts/data/*.md",
+  "src/jakey_agent/storage/migrations/*.sql",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

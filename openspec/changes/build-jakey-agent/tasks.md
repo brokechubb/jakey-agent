@@ -19,8 +19,8 @@
 ## 3. Database and task engine
 
 - [ ] 3.1 Add SQLite WAL config, migration runner, and schema for tasks, steps, events, artifacts, handoffs, audit, settings; verify migrations up/down and schema snapshot tests pass.
-- [ ] 3.2 Implement task creation with idempotency, dedupe, requester/guild/channel/risk metadata; verify duplicate delivery creates one task.
-- [ ] 3.3 Implement the task state machine and transitions; verify invalid transitions are rejected by unit tests.
+- [x] 3.2 Implement task creation with idempotency, dedupe, requester/guild/channel/risk metadata; verify duplicate delivery creates one task.
+- [x] 3.3 Implement the task state machine and transitions; verify invalid transitions are rejected by unit tests.
 - [ ] 3.4 Implement worker claim, heartbeat, checkpoint, and restart recovery; verify a killed worker resumes or fails safely.
 - [ ] 3.5 Implement cancellation, pause/resume, and terminal reports; verify cancel stops at a safe boundary.
 - [ ] 3.6 Implement durable schedules for at/cron/event/wait; verify a one-minute follow-up fires after a restart.
