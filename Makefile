@@ -1,4 +1,4 @@
-.PHONY: install check fmt lint type test run smoke
+.PHONY: install check fmt lint type test persona-test run smoke
 
 install:
 	uv sync
@@ -17,6 +17,9 @@ type:
 
 test:
 	uv run pytest -q
+
+persona-test:
+	uv run pytest -q tests/persona
 
 run:
 	uv run jakey-agent

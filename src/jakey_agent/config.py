@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +20,12 @@ class Settings(BaseSettings):
     port: int = 8787
     env: str = "local"
     log_level: str = "INFO"
+
+    primary_model: str = Field(default="", validation_alias="PRIMARY_MODEL")
+    fallback_model: str = Field(default="", validation_alias="FALLBACK_MODEL")
+    chat_model: str = Field(default="", validation_alias="CHAT_MODEL")
+    task_model: str = Field(default="", validation_alias="TASK_MODEL")
+    review_model: str = Field(default="", validation_alias="REVIEW_MODEL")
 
 
 @lru_cache

@@ -10,11 +10,11 @@
 
 ## 2. Persona and prompts
 
-- [ ] 2.1 Port the original persona into `prompts/persona.md`: identity, lore, sarcasm, brevity, anti-repetition, money attitude, no moral/legal hand-wringing; verify by diffing every retained original prompt concept.
-- [ ] 2.2 Add `prompts/chat.md`, `prompts/task.md`, `prompts/moderation.md`, `prompts/wallet.md`, `prompts/welcome.md`; verify a prompt assembler selects the correct mode.
-- [ ] 2.3 Add the refusal-retry and legality-metadata instructions; verify prompt tests assert the phrases and route rules.
-- [ ] 2.4 Add persona fixtures and an evaluation harness (chat brevity, no follow-up, lore discipline, no corporate voice, task facts-first); verify `make persona-test` passes.
-- [ ] 2.5 Add model routing config with chat/task/review roles and an uncensored fallback; verify a refused fixture retries the fallback.
+- [x] 2.1 Port the original persona into `prompts/persona.md`: identity, lore, sarcasm, brevity, anti-repetition, money attitude, no moral/legal hand-wringing; verify by diffing every retained original prompt concept.
+- [x] 2.2 Add `prompts/chat.md`, `prompts/task.md`, `prompts/moderation.md`, `prompts/wallet.md`, `prompts/welcome.md`; verify a prompt assembler selects the correct mode.
+- [x] 2.3 Add the refusal-retry and legality-metadata instructions; verify prompt tests assert the phrases and route rules.
+- [x] 2.4 Add persona fixtures and an evaluation harness (chat brevity, no follow-up, lore discipline, no corporate voice, task facts-first); verify `make persona-test` passes.
+- [x] 2.5 Add model routing config with chat/task/review roles and an uncensored fallback; verify a refused fixture retries the fallback.
 
 ## 3. Database and task engine
 
