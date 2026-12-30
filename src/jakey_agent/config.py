@@ -22,8 +22,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     db_path: str = "data/jakey.db"
 
-    primary_model: str = Field(default="", validation_alias="PRIMARY_MODEL")
-    fallback_model: str = Field(default="", validation_alias="FALLBACK_MODEL")
+    primary_model: str = Field(default="deepseek-v4.1-flash", validation_alias="PRIMARY_MODEL")
+    fallback_model: str = Field(
+        default="minimax/minimax-m3.1-flash:free", validation_alias="FALLBACK_MODEL"
+    )
     chat_model: str = Field(default="", validation_alias="CHAT_MODEL")
     task_model: str = Field(default="", validation_alias="TASK_MODEL")
     review_model: str = Field(default="", validation_alias="REVIEW_MODEL")

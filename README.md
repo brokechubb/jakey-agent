@@ -23,6 +23,8 @@ make run
 
 The API listens on `127.0.0.1:8787` by default. Health: `GET /health`, readiness: `GET /ready`.
 
+See `docs/autonomy-model.md` for the capability/deploy loop and `docs/models-and-providers.md` for the current model baseline.
+
 ## Principles
 
 - Jakey is a normal Discord user account (`discord.py-self`), not a bot application.

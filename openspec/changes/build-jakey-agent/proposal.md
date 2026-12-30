@@ -30,6 +30,7 @@ Jakey should become an autonomous community staff agent on his normal Discord us
 - `persona`: core Jakey identity, voice, lore, brevity, anti-repetition, chat/task mode rules, refusal-retry behavior, and persona acceptance tests.
 - `agent-runtime`: sandboxed OpenCode worker, tool loop, subagents, verification, model routing, budgets, workspace isolation, and refusal retry.
 - `capability-registry`: capability manifests, permissions, sandbox testing, registration, versioning, enablement, deprecation, rollback, and self-extension workflow.
+- `app-runtime`: building, running, previewing, deploying, stopping, and persisting Jakey's own small applications and services inside his sandbox.
 - `browser-service`: persistent Chromium profile, user-like navigation, clicks, typing, uploads/downloads, live view, CAPTCHA detection/playbooks/solvers, and site learning.
 - `fattips-wallet`: self-custodial FatTips wallet, key custody/backup, direct and FatTips signing paths, tips, batch tips, rain, airdrops, external sends, swaps, ledger, reconciliation, receipts, and freeze.
 - `memory`: user/guild/channel/task memory, provenance, trust, TTL, retrieval, summaries, and extraction.

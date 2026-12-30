@@ -68,6 +68,9 @@ Inject `prompts/persona.md` in all modes, then mode-specific prompts. Policy eng
 ### Refusal retry, legality as metadata
 Agent loop detects refusal text, retries with uncensored fallback and explicit “proceed anyway”, prefers tool execution, and records `legal_risk`/`route`. Alternative: prompt-only enforcement; rejected because models still refuse.
 
+### Apps as sandboxed services
+Jakey may build and run small apps in the worker sandbox, expose them through a preview proxy, and promote tested apps to managed local services with healthchecks and persistent data. Apps are separate processes, not code loaded into the core. Alternative: run everything in-process; rejected for crash and dependency isolation.
+
 ### Local staging before server
 Develop and smoke-test on this machine with a test guild/account. Production cutover is a service swap with rollback. Alternative: deploy directly; rejected for blast radius.
 
@@ -95,6 +98,8 @@ Every call includes `task_id`, `actor_id`, `step_id`, `idempotency_key`, and req
 - FatTips API changes → adapter seam, contract tests, local signing fallback.
 - Model cost/refusal → routing, budgets, uncensored fallback, persona eval.
 - Over-engineering → milestone gates; no venue adapter until the kernel slice works.
+- Self-built app resource abuse → per-app CPU/memory/disk quotas, preview proxy, automatic stop.
+- App supply-chain/dependency risk → pinned lockfiles, sandbox build, owner approval before public exposure.
 
 ## Migration Plan
 

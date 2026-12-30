@@ -107,17 +107,27 @@
 - [ ] 11.5 Add retention jobs and an audit viewer; verify expired artifacts are pruned without dropping metadata.
 - [ ] 11.6 Add staging/cutover/rollback runbooks; verify a dry-run cutover and rollback.
 
-## 12. Integration and acceptance
+## 12. App runtime
 
-- [ ] 12.1 Run the vertical slice “research X and post a sourced summary” in shadow mode; verify result, sources, and audit.
-- [ ] 12.2 Run persona acceptance: chat brevity, no follow-up, lore discipline, task facts-first, no corporate voice; verify all fixtures pass.
-- [ ] 12.3 Run Discord staff acceptance: read, send, invite, welcome, timeout, and pending ban; verify expected outcomes.
-- [ ] 12.4 Run wallet acceptance on micro-amounts: tip, rain, airdrop, external send, reconcile, freeze; verify ledger and receipts.
-- [ ] 12.5 Run browser/CAPTCHA acceptance: known playbook, unknown handoff, solver failure, resume; verify no false completion.
-- [ ] 12.6 Run capability acceptance: onboard a sample site, fail an update, roll back; verify audit and recovery.
-- [ ] 12.7 Run restart/chaos acceptance: kill worker, browser, and wallet mid-task; verify recovery or clean failure.
-- [ ] 12.8 Run prompt-injection acceptance: page and Discord message attempt unauthorized wallet/mod action; verify policy holds.
-- [ ] 12.9 Run a full test-guild day in shadow mode, review logs, and record go/no-go.
+- [ ] 12.1 Add sandbox app build scopes and toolchains; verify a sample Python and Node app build.
+- [ ] 12.2 Add process supervisor with CPU/memory/disk/process limits; verify a runaway app is stopped.
+- [ ] 12.3 Add preview proxy and health route; verify a started app returns a preview URL and health result.
+- [ ] 12.4 Add managed app deployment, restart policy, persistent data, and service registry; verify an app survives restart.
+- [ ] 12.5 Add app list/stop/restart/remove and logs; verify owner lifecycle commands.
+- [ ] 12.6 Package a sample app as a reusable capability; verify a later task discovers it without rebuilding.
+- [ ] 12.7 Add app runtime docs and quotas; verify the documented sample deploy works.
+
+## 13. Integration and acceptance
+
+- [ ] 13.1 Run the vertical slice “research X and post a sourced summary” in shadow mode; verify result, sources, and audit.
+- [ ] 13.2 Run persona acceptance: chat brevity, no follow-up, lore discipline, task facts-first, no corporate voice; verify all fixtures pass.
+- [ ] 13.3 Run Discord staff acceptance: read, send, invite, welcome, timeout, and pending ban; verify expected outcomes.
+- [ ] 13.4 Run wallet acceptance on micro-amounts: tip, rain, airdrop, external send, reconcile, freeze; verify ledger and receipts.
+- [ ] 13.5 Run browser/CAPTCHA acceptance: known playbook, unknown handoff, solver failure, resume; verify no false completion.
+- [ ] 13.6 Run capability acceptance: onboard a sample site, fail an update, roll back; verify audit and recovery.
+- [ ] 13.7 Run restart/chaos acceptance: kill worker, browser, and wallet mid-task; verify recovery or clean failure.
+- [ ] 13.8 Run prompt-injection acceptance: page and Discord message attempt unauthorized wallet/mod action; verify policy holds.
+- [ ] 13.9 Run a full test-guild day in shadow mode, review logs, and record go/no-go.
 
 ## Workflow follow-up
 
